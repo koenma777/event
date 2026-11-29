@@ -121,12 +121,13 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
     tag.textContent = event.kind;
     meta.append(tag);
   }
+  const stickers = [];
   const soon = now ? countdownLabel(event, now) : '';
   if (soon) {
     const badge = document.createElement('span');
     badge.className = 'soon';
     badge.textContent = soon;
-    meta.append(badge);
+    stickers.push(badge);
   }
   meta.append(renderDate(event));
 
@@ -135,11 +136,11 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
   if (event.title) heading.title = event.title;
   body.append(meta, heading);
   const deadline = now ? deadlineLabel(event, now) : null;
-  let badge = null;
   if (deadline) {
-    badge = document.createElement('span');
+    const badge = document.createElement('span');
     badge.className = deadline.closed ? 'deadline is-closed' : 'deadline';
     badge.textContent = deadline.text;
+    stickers.push(badge);
   }
   if (typeof event.comment === 'string' && event.comment) {
     const comment = document.createElement('div');
@@ -210,18 +211,20 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
   tile.append(body);
   const actions = now ? renderActions(event) : null;
   if (actions) tile.append(actions);
-  if (badge) {
-    const placeBadge = () => {
+  if (stickers.length) {
+    const group = document.createElement('div');
+    group.className = 'stickers';
+    const placeStickers = () => {
       if (item.classList.contains('has-image')) {
-        badge.classList.add('is-sticker');
-        tile.append(badge);
+        group.append(...stickers);
+        tile.append(group);
       } else {
-        badge.classList.remove('is-sticker');
-        (actions ?? body).append(badge);
+        group.remove();
+        (actions ?? body).append(...stickers);
       }
     };
-    placeBadge();
-    tile.querySelector('.photo')?.addEventListener('error', placeBadge);
+    placeStickers();
+    tile.querySelector('.photo')?.addEventListener('error', placeStickers);
   }
   item.append(tile);
   return item;
