@@ -154,3 +154,12 @@ test('organizer text splits into role and name pairs', async () => {
   assert.deepEqual(organizerParts('平野賢正'), [{ role: '', name: '平野賢正' }]);
   assert.deepEqual(organizerParts(''), []);
 });
+
+test('venue label drops the address in brackets and keeps every place', async () => {
+  const { venueLabel } = await import('../schedule.js');
+  assert.equal(venueLabel('Zero-Ten Park HALL（福岡市中央区天神4丁目3-8 ミーナ天神8階）／オンライン'), 'Zero-Ten Park HALL / オンライン');
+  assert.equal(venueLabel('アラタナ周南（山口県周南市銀座１丁目１２ 徳山セマディオビル 5F）'), 'アラタナ周南');
+  assert.equal(venueLabel('オンライン'), 'オンライン');
+  assert.equal(venueLabel('福岡大学8号館831教室'), '福岡大学8号館831教室');
+  assert.equal(venueLabel(undefined), '');
+});
