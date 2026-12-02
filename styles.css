@@ -409,6 +409,11 @@ h3 {
   color: var(--ink);
   box-shadow: 2px 2px 0 var(--ink);
 }
+#upcoming .soon.is-later {
+  border-style: dashed;
+  background: #fff;
+  box-shadow: none;
+}
 #upcoming .org { color: var(--ink); }
 #upcoming .has-arrow .event-body::after {
   border: 2px solid var(--ink);

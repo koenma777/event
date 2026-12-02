@@ -204,6 +204,10 @@ export function splitEvents(events, now = new Date()) {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const COUNTDOWN_DAYS = 30;
+// 30日より先は日数を出さず、ざっくりした言葉で出す。90日以上先は何も出さない
+export const LATER_DAYS = 60;
+export const HIDE_DAYS = 90;
+export const LATER_LABELS = ['ちょっと先', 'まだ先'];
 
 function tokyoDayNumber(ms) {
   return Math.floor((ms + 9 * 60 * 60 * 1000) / DAY_MS);
@@ -219,6 +223,8 @@ export function countdownLabel(event, now = new Date()) {
   if (days === 0) return start.hh != null && time >= tokyoStartMs(start) ? '開催中' : '今日';
   if (days === 1) return '明日';
   if (days <= COUNTDOWN_DAYS) return `あと${days}日`;
+  if (days < LATER_DAYS) return LATER_LABELS[0];
+  if (days < HIDE_DAYS) return LATER_LABELS[1];
   return '';
 }
 

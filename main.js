@@ -1,6 +1,7 @@
 import {
   KINDS,
   countdownLabel,
+  LATER_LABELS,
   dateMark,
   deadlineLabel,
   googleCalendarUrl,
@@ -130,7 +131,7 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
   const soon = now ? countdownLabel(event, now) : '';
   if (soon) {
     const badge = document.createElement('span');
-    badge.className = 'soon';
+    badge.className = LATER_LABELS.includes(soon) ? 'soon is-later' : 'soon';
     badge.textContent = soon;
     stickers.push(badge);
   }
