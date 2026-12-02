@@ -134,7 +134,7 @@ Kさんが参加・主催・登壇・紹介などで関わるイベントを載�
 * Call for Action! 2026 のタグは、内容が不明なまま推測で付けた。
 
 ## 作業環境のメモ（Claude Code クラウド）
-* このリポジトリ用に、個人環境「event」がある。許可している通信先は yamagucheers.com と wired.jp（Kさんが設定画面で追加）。ほかのサイトが必要なときは、Kさんに環境の Edit → Allowed domains で追加してもらう（Claude からの変更申請は拒否されることがある）。本番サイトや SNS には通信できないので、本番の表示はKさんに確認してもらう。
+* このリポジトリ用に、個人環境「event」がある。許可している通信先は www.fukuoka-dc.jpn.com と fukuoka-dc.jpn.com（2026-12-02 時点。以前あった yamagucheers.com と wired.jp は外れている）。ほかのサイトが必要なときは、Claude から変更を申請する（Kさんの承認が要る）。通らないときは、Kさんに環境の Edit → Allowed domains で追加してもらう。本番サイトや SNS には通信できないので、本番の表示はKさんに確認してもらう。
 * クラウドのセッションは、Mac の CPU やファイルを使わない。Codex のように Mac にしかないツールは使えない。
 * Mac のフォルダ（Projects / Company / 00_ClaudeCode）は、Remote Control の一覧に出ているが、クラウドからは使えない（2026-11-25 時点）。Mac のセッションに作業を頼むときは、依頼文を Mac 側に直接貼る。
 * Google カレンダーと Gmail のコネクタが使えるので、イベント候補を探すときに使える。
