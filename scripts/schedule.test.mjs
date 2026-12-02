@@ -86,11 +86,12 @@ test('invalid calendar dates are rejected', () => {
   assert.equal(parseWhen('2026-12-12T24:00'), null);
 });
 
-test('countdown shows from two weeks before until the event ends', async () => {
+test('countdown shows from 30 days before until the event ends', async () => {
   const { countdownLabel } = await import('../schedule.js');
   const event = { date: '2026-12-12T13:00', end: '2026-12-12T18:00' };
   const at = (iso) => countdownLabel(event, new Date(iso));
-  assert.equal(at('2026-11-27T12:00:00+09:00'), '');
+  assert.equal(at('2026-11-11T12:00:00+09:00'), '');
+  assert.equal(at('2026-11-12T00:00:00+09:00'), 'あと30日');
   assert.equal(at('2026-11-28T00:00:00+09:00'), 'あと14日');
   assert.equal(at('2026-12-10T23:59:00+09:00'), 'あと2日');
   assert.equal(at('2026-12-11T00:00:00+09:00'), '明日');
