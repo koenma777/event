@@ -42,24 +42,19 @@ body::before {
   mix-blend-mode: multiply;
 }
 
-/* 見出しのまわりの飾り文字：大きな太字を斜めに並べる。輪郭だけの行と、薄いパステルの行を交互に。
-   下に向かって消えていく。スマホでは出さない */
+/* ページ全体の飾り文字：大きな太字を斜めに並べる。輪郭だけの行と、薄いパステルの行を交互に。
+   画面に固定し、スクロールしても背景として残る。スマホでは出さない */
 .typo-bg { display: none; }
 @media (min-width: 700px) {
   .typo-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: fixed;
+    inset: 0;
     z-index: 0;
     display: flex;
     flex-direction: column;
     gap: 0.05em;
-    height: 26rem;
     overflow: hidden;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(#000 55%, transparent);
-    mask-image: linear-gradient(#000 55%, transparent);
   }
   .typo-bg .row {
     margin: 0 0 0 -3rem;
