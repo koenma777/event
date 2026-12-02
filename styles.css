@@ -615,6 +615,24 @@ h3 {
 
 /* スマホ：「これから」「これまで」を横スクロールにする。次のカードが右端に少し見える */
 @media (max-width: 699px) {
+  /* 見出しの欄は縦を詰める（タイトル1行・説明文は小さめ） */
+  .mast {
+    margin-bottom: 1.2rem;
+    padding: 1rem 1.1rem 1.05rem;
+    border-radius: 20px;
+  }
+  h1 {
+    max-width: none;
+    font-size: clamp(1.2rem, 6.2vw, 1.7rem);
+    white-space: nowrap;
+  }
+  .stance {
+    margin-top: 0.45rem;
+    font-size: 0.76rem;
+    line-height: 1.55;
+    letter-spacing: 0;
+    text-wrap: pretty;
+  }
   #upcoming,
   #past {
     display: flex;
@@ -627,6 +645,9 @@ h3 {
     scroll-padding-inline: 0.75rem;
     scrollbar-width: none;
   }
+  /* 横スクロールでは1枚目だけ大きくしない（狭い画面で日付が崩れるため） */
+  #upcoming .is-hero .num { font-size: 2.35rem; }
+  #upcoming .is-hero h3 { font-size: 1.12rem; }
   #upcoming::-webkit-scrollbar,
   #past::-webkit-scrollbar { display: none; }
   #upcoming > .event,
