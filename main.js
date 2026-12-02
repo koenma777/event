@@ -113,7 +113,11 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
 
   const body = document.createElement(linked ? 'a' : 'div');
   body.className = 'event-body';
-  if (linked) body.href = event.url;
+  if (linked) {
+    body.href = event.url;
+    body.target = '_blank';
+    body.rel = 'noopener';
+  }
   const meta = document.createElement('div');
   meta.className = 'meta';
   if (event.kind) {
