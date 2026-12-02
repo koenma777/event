@@ -240,7 +240,7 @@ export function deadlineLabel(event, now = new Date()) {
   if (time >= deadlineEndMs(spec)) return { text: '受付終了', closed: true };
   const tokyo = toTokyo(spec);
   const clock = tokyo.hh == null ? '' : ` ${clockLabel(tokyo)}`;
-  return { text: `申込 ${tokyo.mo}/${tokyo.d}${clock}まで`, closed: false };
+  return { text: `締切 ${tokyo.mo}/${tokyo.d}`, full: `申込 ${tokyo.mo}/${tokyo.d}${clock}まで`, closed: false };
 }
 
 function stamp(ms, withTime) {

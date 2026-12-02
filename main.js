@@ -149,12 +149,14 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
     if (event.place) line.title = event.place;
     body.append(line);
   }
+  // 申込締切は日付の行の右端に「締切 M/D」で出す（時刻まではマウスを重ねると出る）
   const deadline = now ? deadlineLabel(event, now) : null;
   if (deadline) {
     const badge = document.createElement('span');
     badge.className = deadline.closed ? 'deadline is-closed' : 'deadline';
     badge.textContent = deadline.text;
-    stickers.push(badge);
+    if (deadline.full) badge.title = deadline.full;
+    meta.append(badge);
   }
   if (typeof event.comment === 'string' && event.comment) {
     const comment = document.createElement('div');
@@ -221,21 +223,14 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
   if (actions) tile.append(actions);
   if (stickers.length) {
     const group = document.createElement('div');
+    // チラシがあるときは、残り日数をチラシ右上の角に斜めの帯で貼る
     group.className = 'stickers';
-    // チラシがあるときは、残り日数を右上、申込締切を左上に分けて貼る
-    const left = document.createElement('div');
-    left.className = 'stickers is-left';
     const placeStickers = () => {
       if (item.classList.contains('has-image')) {
-        const deadlines = stickers.filter((s) => s.classList.contains('deadline'));
-        const others = stickers.filter((s) => !s.classList.contains('deadline'));
-        group.append(...others);
-        left.append(...deadlines);
-        if (others.length) tile.append(group);
-        if (deadlines.length) tile.append(left);
+        group.append(...stickers);
+        tile.append(group);
       } else {
         group.remove();
-        left.remove();
         (actions ?? body).append(...stickers);
       }
     };
