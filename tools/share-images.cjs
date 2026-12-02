@@ -126,7 +126,7 @@ async function slides(browser, n) {
   await p.addStyleTag({ content: BAR_CSS + `
     *{animation:none!important;transition:none!important}
     html,body{overflow:hidden}
-    .mast, #past-title, #upcoming-title, #past, footer, .empty { display:none!important }
+    .mast, #past-title, #upcoming-title, #past, footer, .empty, .harbor, .pager, .rewind { display:none!important }
     .wrap { position:static; width:540px; height:${H}px; padding:${TOP}px 0 ${BOTTOM}px; display:flex; flex-direction:column; justify-content:center; box-sizing:border-box }
     .cbar { position:fixed; left:30px; right:30px }
     .cbar.t { top:26px } .cbar.b { bottom:30px; justify-content:center }
