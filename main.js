@@ -345,6 +345,31 @@ function renderList(list, empty, events, { hero = false, now = null } = {}) {
 
 // スマホでは横スクロールになるので、何枚目かを「1 / 10」で出し、最後に「最初に戻る」カードを置く
 // （どちらも PC・タブレットでは CSS で隠す）
+// スマホの「これから」だけ：横に送るほど、見出しの横の船が右へ進み、最後に右端から出ていく
+function setupHarbor(list) {
+  const section = list.closest('section');
+  section.querySelector('.harbor')?.remove();
+  if (list.querySelectorAll(':scope > .event').length < 2) return;
+  const harbor = document.createElement('div');
+  harbor.className = 'harbor';
+  harbor.setAttribute('aria-hidden', 'true');
+  const ship = document.createElement('img');
+  ship.className = 'ship';
+  ship.src = 'images/ship.svg';
+  ship.alt = '';
+  harbor.append(ship);
+  section.prepend(harbor);
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sail = () => {
+    const room = list.scrollWidth - list.clientWidth;
+    const progress = room > 0 && !still.matches ? Math.min(Math.max(list.scrollLeft / room, 0), 1) : 0;
+    ship.style.transform = `translateX(${progress * harbor.clientWidth}px)`;
+  };
+  list.addEventListener('scroll', sail, { passive: true });
+  window.addEventListener('resize', sail);
+  sail();
+}
+
 function setupPager(list) {
   list.parentElement.querySelector('.pager')?.remove();
   list.querySelector('.rewind')?.remove();
@@ -394,6 +419,7 @@ async function main() {
     const now = new Date();
     const { upcoming, past } = splitEvents(data, now);
     renderList(document.querySelector('#upcoming'), document.querySelector('#upcoming-empty'), upcoming, { hero: true, now });
+    setupHarbor(document.querySelector('#upcoming'));
     renderList(document.querySelector('#past'), document.querySelector('#past-empty'), past);
   } catch (error) {
     console.error(error);
