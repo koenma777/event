@@ -203,7 +203,7 @@ export function splitEvents(events, now = new Date()) {
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-export const COUNTDOWN_DAYS = 14;
+export const COUNTDOWN_DAYS = 30;
 
 function tokyoDayNumber(ms) {
   return Math.floor((ms + 9 * 60 * 60 * 1000) / DAY_MS);
