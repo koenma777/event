@@ -340,6 +340,28 @@ function renderList(list, empty, events, { hero = false, now = null } = {}) {
     now,
   })));
   empty.hidden = events.length !== 0;
+  setupPager(list);
+}
+
+// スマホでは横スクロールになるので、何枚目かを「1 / 10」で出す（PC・タブレットでは CSS で隠す）
+function setupPager(list) {
+  list.parentElement.querySelector('.pager')?.remove();
+  const count = list.children.length;
+  if (count < 2) return;
+  const pager = document.createElement('p');
+  pager.className = 'pager';
+  pager.setAttribute('aria-hidden', 'true');
+  list.after(pager);
+  const update = () => {
+    const first = list.children[0];
+    const step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || '0');
+    const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+    const index = atEnd ? count - 1 : Math.round(list.scrollLeft / (step || 1));
+    pager.textContent = `${Math.min(index, count - 1) + 1} / ${count}`;
+  };
+  list.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }
 
 function showError() {
