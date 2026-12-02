@@ -613,7 +613,39 @@ h3 {
   .tile:focus-visible .photo { transform: none; }
 }
 
+/* スマホ：「これから」「これまで」を横スクロールにする。次のカードが右端に少し見える */
+@media (max-width: 699px) {
+  #upcoming,
+  #past {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -0.75rem;
+    padding: 0.25rem 0.75rem 0.6rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.75rem;
+    scrollbar-width: none;
+  }
+  #upcoming::-webkit-scrollbar,
+  #past::-webkit-scrollbar { display: none; }
+  #upcoming > .event,
+  #past > .event {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+  .pager {
+    margin: 0.15rem 0 0;
+    text-align: right;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+}
+
 @media (min-width: 700px) {
+  .pager { display: none; }
+
   .wrap { width: min(100% - 2.5rem, 56rem); }
 
   .mast { padding: 2rem 2.4rem 2.1rem; }
