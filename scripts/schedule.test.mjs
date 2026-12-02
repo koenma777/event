@@ -90,7 +90,7 @@ test('countdown shows from 30 days before until the event ends', async () => {
   const { countdownLabel } = await import('../schedule.js');
   const event = { date: '2026-12-12T13:00', end: '2026-12-12T18:00' };
   const at = (iso) => countdownLabel(event, new Date(iso));
-  assert.equal(at('2026-11-11T12:00:00+09:00'), '');
+  assert.equal(at('2026-11-11T12:00:00+09:00'), 'ちょっと先');
   assert.equal(at('2026-11-12T00:00:00+09:00'), 'あと30日');
   assert.equal(at('2026-11-28T00:00:00+09:00'), 'あと14日');
   assert.equal(at('2026-12-10T23:59:00+09:00'), 'あと2日');
@@ -163,4 +163,16 @@ test('venue label drops the address in brackets and keeps every place', async ()
   assert.equal(venueLabel('オンライン'), 'オンライン');
   assert.equal(venueLabel('福岡大学8号館831教室'), '福岡大学8号館831教室');
   assert.equal(venueLabel(undefined), '');
+});
+
+test('beyond 30 days the countdown becomes a rough word, and disappears at 90 days', async () => {
+  const { countdownLabel } = await import('../schedule.js');
+  const event = { date: '2027-03-01T13:00' };
+  const at = (iso) => countdownLabel(event, new Date(iso));
+  assert.equal(at('2027-01-30T09:00:00+09:00'), 'あと30日');
+  assert.equal(at('2027-01-29T09:00:00+09:00'), 'ちょっと先');
+  assert.equal(at('2027-01-01T09:00:00+09:00'), 'ちょっと先');
+  assert.equal(at('2026-12-31T09:00:00+09:00'), 'まだ先');
+  assert.equal(at('2026-12-02T09:00:00+09:00'), 'まだ先');
+  assert.equal(at('2026-12-01T09:00:00+09:00'), '');
 });
