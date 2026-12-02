@@ -261,20 +261,25 @@ h3 {
 }
 .org li {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.45rem;
   min-width: 0;
 }
 .org .role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  padding: 0.05rem 0.45rem;
+  box-sizing: border-box;
+  height: 1.45rem;
+  padding: 0 0.45rem;
   border: 1.5px solid currentColor;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.7);
   font-size: 0.6875rem;
   font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
+  line-height: 1;
+  letter-spacing: 0;
 }
 .org-name {
   min-width: 0;
