@@ -149,14 +149,14 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
     if (event.place) line.title = event.place;
     body.append(line);
   }
-  // 申込締切は日付の行の右端に「締切 M/D」で出す（時刻まではマウスを重ねると出る）
+  // 申込締切は「締切 M/D」と短く出す（時刻まではマウスを重ねると出る）。置き場所は下のボタンの横
   const deadline = now ? deadlineLabel(event, now) : null;
+  let deadlineBadge = null;
   if (deadline) {
-    const badge = document.createElement('span');
-    badge.className = deadline.closed ? 'deadline is-closed' : 'deadline';
-    badge.textContent = deadline.text;
-    if (deadline.full) badge.title = deadline.full;
-    meta.append(badge);
+    deadlineBadge = document.createElement('span');
+    deadlineBadge.className = deadline.closed ? 'deadline is-closed' : 'deadline';
+    deadlineBadge.textContent = deadline.text;
+    if (deadline.full) deadlineBadge.title = deadline.full;
   }
   if (typeof event.comment === 'string' && event.comment) {
     const comment = document.createElement('div');
@@ -221,6 +221,7 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
   tile.append(body);
   const actions = now ? renderActions(event) : null;
   if (actions) tile.append(actions);
+  if (deadlineBadge) (actions ?? meta).append(deadlineBadge);
   if (stickers.length) {
     const group = document.createElement('div');
     // チラシがあるときは、残り日数をチラシ右上の角に斜めの帯で貼る

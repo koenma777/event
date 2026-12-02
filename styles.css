@@ -501,23 +501,14 @@ h3 {
   white-space: nowrap;
   transform: rotate(45deg);
 }
-/* 申込締切：日付の行の右端 */
-/* チラシがあるタイルでは、締切をチラシと説明欄の境目（日付の行の右上）にまたがせる。
-   行の中に入れると、幅によって日付の行が折り返し、タイトルの位置がずれるため */
-.has-image .event-body { position: relative; }
-.has-image .meta .deadline {
-  position: absolute;
-  top: 0;
-  right: 0.9rem;
-  z-index: 2;
-  transform: translateY(-50%);
-}
+/* 申込締切：下のカレンダー・地図ボタンの右隣（ボタンがないときは日付の行の右端） */
 .meta:has(> .deadline) { column-gap: 0.5rem; }
+.meta .deadline { margin-left: auto; }
+.actions .deadline,
 .meta .deadline {
-  margin-left: auto;
-  padding: 0.1rem 0.4rem;
+  padding: 0.15rem 0.55rem;
   box-shadow: 2px 2px 0 var(--ink);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
   white-space: nowrap;
 }
