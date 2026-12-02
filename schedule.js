@@ -325,3 +325,12 @@ export function organizerParts(text) {
       return match ? { role: match[1], name: match[2].trim() } : { role: '', name: part };
     });
 }
+
+export function venueLabel(place) {
+  if (typeof place !== 'string') return '';
+  return place
+    .split(/[／/]/)
+    .map((part) => part.replace(/[（(][^）)]*[）)]/g, '').trim())
+    .filter(Boolean)
+    .join(' / ');
+}

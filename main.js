@@ -7,6 +7,7 @@ import {
   icsText,
   mapUrl,
   organizerParts,
+  venueLabel,
   splitEvents,
 } from './schedule.js';
 
@@ -135,6 +136,14 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
   heading.textContent = event.title ?? '';
   if (event.title) heading.title = event.title;
   body.append(meta, heading);
+  const venue = venueLabel(event.place);
+  if (venue) {
+    const line = document.createElement('p');
+    line.className = 'venue';
+    line.textContent = venue;
+    if (event.place) line.title = event.place;
+    body.append(line);
+  }
   const deadline = now ? deadlineLabel(event, now) : null;
   if (deadline) {
     const badge = document.createElement('span');
@@ -195,12 +204,6 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
     body.append(tags);
   }
   if (!hasImage) {
-    if (typeof event.place === 'string' && event.place) {
-      const where = document.createElement('p');
-      where.className = 'where';
-      where.textContent = event.place;
-      body.append(where);
-    }
     if (typeof event.note === 'string' && event.note) {
       const note = document.createElement('p');
       note.className = 'note';
