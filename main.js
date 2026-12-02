@@ -343,11 +343,21 @@ function renderList(list, empty, events, { hero = false, now = null } = {}) {
   setupPager(list);
 }
 
-// スマホでは横スクロールになるので、何枚目かを「1 / 10」で出す（PC・タブレットでは CSS で隠す）
+// スマホでは横スクロールになるので、何枚目かを「1 / 10」で出し、最後に「最初に戻る」カードを置く
+// （どちらも PC・タブレットでは CSS で隠す）
 function setupPager(list) {
   list.parentElement.querySelector('.pager')?.remove();
-  const count = list.children.length;
+  list.querySelector('.rewind')?.remove();
+  const count = list.querySelectorAll(':scope > .event').length;
   if (count < 2) return;
+  const rewind = document.createElement('li');
+  rewind.className = 'rewind';
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.textContent = '← 最初に戻る';
+  back.addEventListener('click', () => list.scrollTo({ left: 0, behavior: 'smooth' }));
+  rewind.append(back);
+  list.append(rewind);
   const pager = document.createElement('p');
   pager.className = 'pager';
   pager.setAttribute('aria-hidden', 'true');

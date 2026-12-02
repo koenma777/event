@@ -655,6 +655,25 @@ h3 {
     flex: 0 0 86%;
     scroll-snap-align: start;
   }
+  .rewind {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    padding-right: 0.75rem;
+    scroll-snap-align: end;
+  }
+  .rewind button {
+    padding: 0.55rem 1rem;
+    border: 2px dashed var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
   .pager {
     margin: 0.15rem 0 0;
     text-align: right;
@@ -665,7 +684,8 @@ h3 {
 }
 
 @media (min-width: 700px) {
-  .pager { display: none; }
+  .pager,
+  .rewind { display: none; }
 
   .wrap { width: min(100% - 2.5rem, 56rem); }
 
