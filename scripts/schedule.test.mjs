@@ -114,12 +114,12 @@ test('a date-only or multi-day event reads 今日 then 開催中', async () => {
   assert.equal(countdownLabel(multi, new Date('2026-11-26T10:00:00+09:00')), '開催中');
 });
 
-test('deadline reads 申込 M/Dまで until the Tokyo day ends, then 受付終了', async () => {
+test('deadline reads 締切 M/D (full text 申込 M/D まで) until the Tokyo day ends, then 受付終了', async () => {
   const { deadlineLabel } = await import('../schedule.js');
   const event = { date: '2026-12-12T13:00', deadline: '2026-12-10' };
-  assert.deepEqual(deadlineLabel(event, new Date('2026-12-10T23:59:00+09:00')), { text: '申込 12/10まで', closed: false });
+  assert.deepEqual(deadlineLabel(event, new Date('2026-12-10T23:59:00+09:00')), { text: '締切 12/10', full: '申込 12/10まで', closed: false });
   assert.deepEqual(deadlineLabel(event, new Date('2026-12-11T00:00:00+09:00')), { text: '受付終了', closed: true });
-  assert.deepEqual(deadlineLabel({ deadline: '2026-12-10T18:00' }, new Date('2026-12-10T12:00:00+09:00')), { text: '申込 12/10 18:00まで', closed: false });
+  assert.deepEqual(deadlineLabel({ deadline: '2026-12-10T18:00' }, new Date('2026-12-10T12:00:00+09:00')), { text: '締切 12/10', full: '申込 12/10 18:00まで', closed: false });
   assert.equal(deadlineLabel({ date: '2026-12-12' }, new Date()), null);
 });
 
