@@ -460,6 +460,12 @@ h3 {
   transform: rotate(4deg);
 }
 .stickers > :nth-child(2) { transform: rotate(-3deg); }
+.stickers.is-left {
+  right: auto;
+  left: 0.7rem;
+  align-items: flex-start;
+}
+.stickers.is-left .deadline { transform: rotate(-4deg); }
 .stickers .deadline.is-closed {
   background: #eee;
   box-shadow: none;
@@ -644,6 +650,15 @@ h3 {
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 0.75rem;
     scrollbar-width: none;
+  }
+  /* ステッカーは小さめにして、チラシに被る面積を減らす */
+  .stickers { top: 0.5rem; right: 0.5rem; }
+  .stickers.is-left { left: 0.5rem; }
+  .stickers .soon,
+  .stickers .deadline {
+    padding: 0.18rem 0.55rem;
+    font-size: 0.75rem;
+    box-shadow: 2px 2px 0 var(--ink);
   }
   /* 横スクロールでは1枚目だけ大きくしない（狭い画面で日付が崩れるため） */
   #upcoming .is-hero .num { font-size: 2.35rem; }

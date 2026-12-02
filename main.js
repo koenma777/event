@@ -222,12 +222,20 @@ function renderEvent(event, { hero = false, arrow = false, index = 0, now = null
   if (stickers.length) {
     const group = document.createElement('div');
     group.className = 'stickers';
+    // チラシがあるときは、残り日数を右上、申込締切を左上に分けて貼る
+    const left = document.createElement('div');
+    left.className = 'stickers is-left';
     const placeStickers = () => {
       if (item.classList.contains('has-image')) {
-        group.append(...stickers);
-        tile.append(group);
+        const deadlines = stickers.filter((s) => s.classList.contains('deadline'));
+        const others = stickers.filter((s) => !s.classList.contains('deadline'));
+        group.append(...others);
+        left.append(...deadlines);
+        if (others.length) tile.append(group);
+        if (deadlines.length) tile.append(left);
       } else {
         group.remove();
+        left.remove();
         (actions ?? body).append(...stickers);
       }
     };
