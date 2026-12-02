@@ -46,7 +46,7 @@ async function grid(browser) {
   await p.evaluate((URL_TEXT) => {
     document.getElementById('past-title')?.closest('section')?.style.setProperty('display', 'none');
     const ul = document.getElementById('upcoming');
-    if (ul.children.length % 3 === 0) return;
+    if (ul.querySelectorAll(':scope > .event').length % 3 === 0) return;
     const li = document.createElement('li');
     li.style.cssText = 'display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;border:2.5px solid #111;border-radius:24px;box-shadow:5px 5px 0 #111;background:#fff;padding:24px;text-align:center';
     li.innerHTML = `<div style="font:700 15px Outfit,sans-serif;letter-spacing:.08em">ALL EVENTS</div><div style="font:700 21px Outfit,sans-serif;border:2.5px solid #111;border-radius:999px;padding:10px 18px;box-shadow:3px 3px 0 #111;background:#ffe45c">${URL_TEXT}</div>`;
@@ -68,7 +68,7 @@ async function grid(browser) {
 async function cover(browser, total) {
   const p = await open(browser, { width: W, height: H }, DSF);
   await p.evaluate(({ total, URL_TEXT, BAR_CSS }) => {
-    const items = [...document.querySelectorAll('#upcoming > li')].map((li) => ({
+    const items = [...document.querySelectorAll('#upcoming > li.event')].map((li) => ({
       img: li.querySelector('.photo')?.src || '',
       kind: li.querySelector('.meta .tag')?.textContent || '',
       date: li.querySelector('.num')?.textContent || '',
@@ -131,8 +131,8 @@ async function slides(browser, n) {
     .cbar { position:fixed; left:30px; right:30px }
     .cbar.t { top:26px } .cbar.b { bottom:30px; justify-content:center }
     #upcoming { display:block }
-    #upcoming > li { display:none }
-    #upcoming > li.cur { display:block; transform:none!important }
+    #upcoming > li { display:none!important }
+    #upcoming > li.cur { display:block!important; transform:none!important }
     #upcoming .actions { display:none!important }
     #upcoming .has-arrow .event-body { padding-bottom:1.25rem }
     #upcoming .has-arrow .event-body::after { display:none }
@@ -142,7 +142,7 @@ async function slides(browser, n) {
   for (let i = 0; i < n; i++) {
     await p.evaluate(({ i, n, H, TOP, BOTTOM, URL_TEXT }) => {
       document.querySelectorAll('.cbar').forEach((e) => e.remove());
-      const lis = [...document.querySelectorAll('#upcoming > li')];
+      const lis = [...document.querySelectorAll('#upcoming > li.event')];
       // 押せないボタンは消し、ひとことは全文を出す。1件目だけ大きい表示（is-hero）もそろえる
       lis.forEach((li, k) => { li.classList.toggle('cur', k === i); li.classList.remove('is-hero'); });
       lis[i].querySelectorAll('.comment').forEach((c) => c.classList.add('is-open'));
@@ -180,7 +180,7 @@ async function slides(browser, n) {
   for (const f of fs.readdirSync(OUT)) if (/^carousel-\d+\.png$/.test(f)) fs.unlinkSync(path.join(OUT, f));
   const browser = await chromium.launch();
   const probe = await open(browser, { width: 1280, height: 900 }, 1);
-  const n = await probe.$$eval('#upcoming > li', (l) => l.length);
+  const n = await probe.$$eval('#upcoming > li.event', (l) => l.length);
   await probe.close();
   if (!n) { console.log('「これから」のイベントがありません'); await browser.close(); return; }
   await grid(browser);
