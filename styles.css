@@ -763,6 +763,18 @@ h3 {
 }
 
 @media (min-width: 700px) {
+  /* PC・タブレットでは見出し「これから」「これまで」の文字を隠す（読み上げには残す）。
+     「これまで」は灰色・白黒のタイルで見分けがつく */
+  #upcoming-title,
+  #past-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .pager,
   .rewind,
   .harbor { display: none; }
