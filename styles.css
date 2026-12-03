@@ -44,6 +44,18 @@ body::before {
 
 /* ページ全体の飾り文字：大きな太字を斜めに並べる。輪郭だけの行と、薄いパステルの行を交互に。
    画面に固定し、スクロールしても背景として残る。スマホでは出さない */
+/* 見出し「これから」「これまで」の文字は、全画面で隠す（読み上げには残す）。
+   「これまで」は灰色・白黒のタイルで見分けがつく */
+#upcoming-title,
+#past-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .typo-bg { display: none; }
 @media (min-width: 700px) {
   .typo-bg {
@@ -728,14 +740,6 @@ h3 {
   }
   /* 見出し「これから」の横の海と船（船の位置は main.js の setupHarbor が動かす） */
   /* 見出しの文字「これから」は隠し（読み上げには残す）、その場所を海にする */
-  #upcoming-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
   .harbor {
     position: relative;
     height: 2.2rem;
@@ -763,18 +767,6 @@ h3 {
 }
 
 @media (min-width: 700px) {
-  /* PC・タブレットでは見出し「これから」「これまで」の文字を隠す（読み上げには残す）。
-     「これまで」は灰色・白黒のタイルで見分けがつく */
-  #upcoming-title,
-  #past-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   .pager,
   .rewind,
   .harbor { display: none; }
